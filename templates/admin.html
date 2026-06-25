@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Analytics Dashboard | Antigravity Recs{% endblock %}
+
+{% block extra_css %}
+<link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+<!-- Plotly.js for interactive visualizations -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+            <div class="avatar-placeholder bg-dark text-white">
+                A
+            </div>
+            <h5 class="fw-bold text-truncate mb-1" style="color: var(--text-primary);">{{ session.get('username') }}</h5>
+            <span class="badge bg-danger" style="font-size: 0.75rem;">Administrator</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="sidebar-menu-item active">
+                <a href="{{ url_for('admin') }}"><i class="fa-solid fa-chart-line"></i>Analytics Panel</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('products') }}"><i class="fa-solid fa-tags"></i>Manage Catalog</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('orders') }}"><i class="fa-solid fa-receipt"></i>Track Orders</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('logout') }}" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i>Log Out</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h2 class="fw-extrabold mb-1" style="font-family: 'Outfit', sans-serif;">System Analytics Dashboard</h2>
+                <p class="text-secondary mb-0">Overview of sales trend records, user ratings, and recommendation precision metrics.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('download_sales_pdf') }}" class="btn btn-outline-custom">
+                    <i class="fa-solid fa-file-pdf me-2"></i>Sales Report (PDF)
+                </a>
+                <a href="{{ url_for('download_activity_csv') }}" class="btn btn-gradient">
+                    <i class="fa-solid fa-file-csv me-2"></i>User Activity (CSV)
+                </a>
+            </div>
+        </div>
+
+        <!-- Metric Widgets -->
+        <div class="row g-4 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Total Revenue</h6>
+                        <h3>${{ "%.2f"|format(metrics_summary.total_revenue) }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-green">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Completed Orders</h6>
+                        <h3>{{ metrics_summary.total_orders }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-blue">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Registered Users</h6>
+                        <h3>{{ metrics_summary.total_users }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Catalog Size</h6>
+                        <h3>{{ metrics_summary.total_products }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-amber">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plotly Dynamic Visualizations -->
+        <div class="row g-4 mb-5">
+            <!-- Sales Trends Line Graph -->
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h6 class="chart-title"><i class="fa-solid fa-arrow-trend-up me-2 text-indigo"></i>Revenue Growth Timeline</h6>
+                    </div>
+                    <div class="chart-container" id="sales-trend-plot"></div>
+                </div>
+            </div>
+
+            <!-- Product category pie chart -->
+            <div class="col-lg-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h6 class="chart-title"><i class="fa-solid fa-chart-pie me-2 text-indigo"></i>Category Distribution</h6>
+                    </div>
+                    <div class="chart-container" id="category-dist-plot"></div>
+                </div>
+            </div>
+            
+            <!-- Ratings Bar graph -->
+            <div class="col-lg-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h6 class="chart-title"><i class="fa-solid fa-star-half-stroke me-2 text-indigo"></i>Rating Value Counts</h6>
+                    </div>
+                    <div class="chart-container" id="ratings-dist-plot"></div>
+                </div>
+            </div>
+
+            <!-- Recommendation Accuracy Metrics -->
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h6 class="chart-title"><i class="fa-solid fa-compass-drafting me-2 text-indigo"></i>Model Validation Accuracies (Surprise SVD)</h6>
+                    </div>
+                    <div class="chart-container" id="model-accuracy-plot"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Embedded Plotly Rendering Scripts -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Plot 1: Sales Trend
+        var salesTrendData = {{ charts.sales_trend | safe }};
+        Plotly.newPlot('sales-trend-plot', salesTrendData.data, salesTrendData.layout, {responsive: true});
+
+        // Plot 2: Category Distribution
+        var categoryDistData = {{ charts.category_dist | safe }};
+        Plotly.newPlot('category-dist-plot', categoryDistData.data, categoryDistData.layout, {responsive: true});
+
+        // Plot 3: Ratings Count
+        var ratingsDistData = {{ charts.ratings_dist | safe }};
+        Plotly.newPlot('ratings-dist-plot', ratingsDistData.data, ratingsDistData.layout, {responsive: true});
+
+        // Plot 4: Recommendation Accuracy Comparison
+        var modelAccuracyData = {{ charts.model_accuracy | safe }};
+        Plotly.newPlot('model-accuracy-plot', modelAccuracyData.data, modelAccuracyData.layout, {responsive: true});
+    });
+</script>
+{% endblock %}

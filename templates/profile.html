@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Antigravity Recs{% endblock %}
+
+{% block extra_css %}
+<link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+            <div class="avatar-placeholder">
+                {{ session.get('username')[0].upper() if session.get('username') else 'U' }}
+            </div>
+            <h5 class="fw-bold text-truncate mb-1" style="color: var(--text-primary);">{{ session.get('username') }}</h5>
+            <span class="badge bg-indigo-subtle text-indigo" style="font-size: 0.75rem;">Customer Account</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house-laptop"></i>Overview</a>
+            </li>
+            <li class="sidebar-menu-item active">
+                <a href="{{ url_for('profile') }}"><i class="fa-solid fa-user-gear"></i>Profile Info</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('orders') }}"><i class="fa-solid fa-receipt"></i>My Orders</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('wishlist') }}"><i class="fa-solid fa-heart"></i>Wishlist</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('history') }}"><i class="fa-solid fa-clock-rotate-left"></i>Browsing History</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('logout') }}" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i>Log Out</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content">
+        <h2 class="fw-extrabold mb-1" style="font-family: 'Outfit', sans-serif;">Profile Management</h2>
+        <p class="text-secondary mb-5">Inspect your personal account credentials and adjust notification preferences.</p>
+
+        <div class="row g-4">
+            <!-- Account Settings Card -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 border shadow-sm h-100">
+                    <h5 class="fw-bold mb-3.5" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-id-card text-indigo me-2"></i>Account Details</h5>
+                    
+                    <form action="{{ url_for('profile') }}" method="POST" class="d-flex flex-column gap-3">
+                        <input type="hidden" name="form_type" value="update_profile">
+                        
+                        <div>
+                            <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Username</label>
+                            <input type="text" class="form-control bg-light-subtle text-secondary" value="{{ user.username }}" readonly disabled>
+                            <div class="form-text" style="font-size: 0.75rem;">Username cannot be modified.</div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Email Address</label>
+                            <input type="email" name="email" id="email" class="form-control" value="{{ user.email }}" required>
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Role Type</label>
+                            <input type="text" class="form-control bg-light-subtle text-secondary" value="{{ user.role.upper() }}" readonly disabled>
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Member Since</label>
+                            <input type="text" class="form-control bg-light-subtle text-secondary" value="{{ user.created_at[:19] if user.created_at else '-' }}" readonly disabled>
+                        </div>
+
+                        <button type="submit" class="btn btn-gradient w-100 mt-2 py-2">Update Email</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Password Change Card -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 border shadow-sm h-100">
+                    <h5 class="fw-bold mb-3.5" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-shield-halved text-indigo me-2"></i>Security Settings</h5>
+                    
+                    <form action="{{ url_for('profile') }}" method="POST" class="d-flex flex-column gap-3">
+                        <input type="hidden" name="form_type" value="change_password">
+                        
+                        <div>
+                            <label for="old_password" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Current Password</label>
+                            <input type="password" name="old_password" id="old_password" class="form-control" required autocomplete="current-password">
+                        </div>
+
+                        <div>
+                            <label for="new_password" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">New Password</label>
+                            <input type="password" name="new_password" id="new_password" class="form-control" required autocomplete="new-password">
+                        </div>
+
+                        <div>
+                            <label for="confirm_password" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Confirm New Password</label>
+                            <input type="password" name="confirm_password" id="confirm_password" class="form-control" required autocomplete="new-password">
+                        </div>
+
+                        <button type="submit" class="btn btn-outline-custom w-100 mt-2 py-2">Change Password</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

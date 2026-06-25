@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found (404) | Antigravity Recs{% endblock %}
+
+{% block content %}
+<section class="py-5 d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 200px); background: linear-gradient(135deg, rgba(79,70,229,0.03) 0%, rgba(168,85,247,0.03) 100%);">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6 animated-fade-in">
+                <div class="glass-card p-5 shadow-lg border-radius">
+                    <span class="display-1 fw-black text-indigo d-block mb-3" style="font-family: 'Outfit', sans-serif; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">404</span>
+                    <h3 class="fw-bold mb-2">Item or Page Displaced</h3>
+                    <p class="text-secondary mb-4 fs-5" style="line-height: 1.6;">
+                        The requested page could not be located. The link might be broken or the product ID may have been deleted from the SQLite records.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('index') }}" class="btn btn-gradient px-4"><i class="fa-solid fa-house me-2"></i>Go Home</a>
+                        <a href="{{ url_for('products') }}" class="btn btn-outline-custom px-4"><i class="fa-solid fa-magnifying-glass me-2"></i>Browse Products</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

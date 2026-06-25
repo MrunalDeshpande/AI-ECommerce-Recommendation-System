@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendations Analysis | Antigravity Recs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-extrabold mb-1" style="font-family: 'Outfit', sans-serif;">Recommendations Engine Insights</h2>
+            <p class="text-secondary mb-0">Under-the-hood statistical breakdown of your personalized hybrid suggestions.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-custom">
+            <i class="fa-solid fa-house-laptop me-2"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Algorithm Explainer Alert -->
+    <div class="alert alert-indigo bg-indigo-subtle border-indigo-subtle rounded-4 p-4 mb-5 shadow-sm d-flex gap-3 align-items-start">
+        <i class="fa-solid fa-circle-nodes fs-3 text-indigo mt-1"></i>
+        <div>
+            <h6 class="fw-bold text-indigo mb-1" style="font-size: 1rem;">How the Hybrid Recommender Works</h6>
+            <p class="mb-0 text-secondary" style="font-size: 0.9rem; line-height: 1.6;">
+                Our hybrid system blends item content vectors with user ratings patterns. We combine:
+                <br><strong>1. Content Score (20% weight):</strong> Evaluates item similarity against text patterns (TF-IDF on Description, Category, Brand, Tags) of products you rated highly.
+                <br><strong>2. Collaborative SVD (40% weight):</strong> Predicts your rating by factorizing the global rating matrix (using Surprise SVD latent structures).
+                <br><strong>3. Deep NCF (40% weight):</strong> Computes user-item mapping using high-dimensional entity embeddings via a multi-layer Neural Network.
+            </p>
+        </div>
+    </div>
+
+    <!-- Recommendations Grid with Score Tables -->
+    <div class="row g-4 mb-5">
+        {% if recommendations %}
+            {% for p in recommendations %}
+                <div class="col-lg-6">
+                    <div class="glass-card p-4 h-100 border shadow-sm d-flex flex-column gap-3">
+                        <div class="d-flex gap-3 align-items-start">
+                            <div class="rounded-3 overflow-hidden border bg-light-subtle d-flex align-items-center justify-content-center p-1" style="width: 80px; height: 80px; flex-shrink: 0;">
+                                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=150&q=80" alt="{{ p.name }}" class="img-fluid" style="height: 100%; object-fit: contain;">
+                            </div>
+                            <div class="overflow-hidden">
+                                <span class="text-uppercase text-light fw-bold" style="font-size: 0.7rem;">ID #{{ p.id }} | Category: {{ p.category }}</span>
+                                <h5 class="fw-bold text-truncate mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h5>
+                                <div class="price-wrapper mt-1">
+                                    <span class="fw-bold text-indigo" style="color: var(--primary-color);">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                    {% if p.discount > 0 %}
+                                        <span class="text-decoration-line-through text-secondary" style="font-size: 0.8rem;">${{ "%.2f"|format(p.price) }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Score breakdown table -->
+                        <div class="table-responsive mt-2">
+                            <table class="table table-bordered table-sm mb-0 align-middle" style="font-size: 0.85rem;">
+                                <thead class="table-light text-secondary">
+                                    <tr>
+                                        <th>Recommendation Model</th>
+                                        <th class="text-center">Score Factor</th>
+                                        <th class="text-center">Weight</th>
+                                        <th class="text-center">Weighted Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TF-IDF Content Vector Match</td>
+                                        <td class="text-center fw-semibold text-secondary">{{ "%.2f"|format(p.scores.content) }}</td>
+                                        <td class="text-center text-secondary">20%</td>
+                                        <td class="text-center text-indigo fw-bold">{{ "%.3f"|format(p.scores.content * 0.20) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Surprise Matrix Factorization (SVD)</td>
+                                        <td class="text-center fw-semibold text-secondary">{{ "%.2f"|format(p.scores.svd) }}</td>
+                                        <td class="text-center text-secondary">40%</td>
+                                        <td class="text-center text-indigo fw-bold">{{ "%.3f"|format(p.scores.svd * 0.40) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keras Neural Collaborative Filtering</td>
+                                        <td class="text-center fw-semibold text-secondary">{{ "%.2f"|format(p.scores.deep) }}</td>
+                                        <td class="text-center text-secondary">40%</td>
+                                        <td class="text-center text-indigo fw-bold">{{ "%.3f"|format(p.scores.deep * 0.40) }}</td>
+                                    </tr>
+                                    <tr class="table-indigo fw-bold text-indigo" style="background: rgba(99, 102, 241, 0.08); color: var(--primary-color);">
+                                        <td>Blended Hybrid Score Index</td>
+                                        <td colspan="2" class="text-end pe-3 text-secondary">Confidence:</td>
+                                        <td class="text-center fs-6" style="border-top: 2px solid var(--primary-color);">{{ "%.1f"|format(p.scores.hybrid * 100) }}%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="d-flex gap-2 mt-auto pt-2">
+                            <button class="btn btn-gradient btn-sm flex-grow-1 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                <i class="fa-solid fa-cart-shopping me-1"></i>Quick Add
+                            </button>
+                            <a href="{{ url_for('product_details', product_id=p.id) }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="fa-solid fa-chart-pie fs-1 text-light mb-3"></i>
+                <h5>Insufficient Profile Interaction Data</h5>
+                <p class="text-secondary mb-3">The model needs at least 3 rated items to calculate similarities across neural and matrix layers.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-gradient">Go Rate Products</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Products | Antigravity Recs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3">
+            <div class="glass-card p-4 sticky-lg-top" style="top: 90px; z-index: 10;">
+                <h5 class="fw-bold mb-4" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-sliders me-2 text-indigo"></i>Filter Products</h5>
+                
+                <form action="{{ url_for('products') }}" method="GET" class="d-flex flex-column gap-4">
+                    <!-- Carry forward search query if active -->
+                    {% if request.args.get('q') %}
+                        <input type="hidden" name="q" value="{{ request.args.get('q') }}">
+                    {% endif %}
+                    
+                    <!-- Category Filter -->
+                    <div>
+                        <h6 class="fw-bold mb-2.5 text-secondary" style="font-size: 0.875rem;">Category</h6>
+                        <select name="category" class="form-select border-radius bg-light-subtle">
+                            <option value="">All Categories</option>
+                            {% for cat in ['Electronics', 'Fashion', 'Home & Kitchen', 'Books', 'Beauty', 'Sports'] %}
+                                <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div>
+                        <h6 class="fw-bold mb-2 text-secondary" style="font-size: 0.875rem;">Price Range</h6>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="number" name="min_price" class="form-control text-center" placeholder="Min" value="{{ request.args.get('min_price', '') }}" min="0">
+                            <span class="text-secondary">-</span>
+                            <input type="number" name="max_price" class="form-control text-center" placeholder="Max" value="{{ request.args.get('max_price', '') }}" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div>
+                        <h6 class="fw-bold mb-2.5 text-secondary" style="font-size: 0.875rem;">Minimum Rating</h6>
+                        <div class="d-flex flex-column gap-2">
+                            {% for star in [4, 3, 2] %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="min_rating" id="rating-{{ star }}" value="{{ star }}" {% if request.args.get('min_rating') == star|string %}checked{% endif %}>
+                                    <label class="form-check-label text-secondary" for="rating-{{ star }}" style="font-size: 0.9rem;">
+                                        {{ star }}+ <i class="fas fa-star text-warning"></i>
+                                    </label>
+                                </div>
+                            {% endfor %}
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="min_rating" id="rating-all" value="" {% if not request.args.get('min_rating') %}checked{% endif %}>
+                                <label class="form-check-label text-secondary" for="rating-all" style="font-size: 0.9rem;">
+                                    Any Rating
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discount Filter -->
+                    <div>
+                        <h6 class="fw-bold mb-2 text-secondary" style="font-size: 0.875rem;">Deals & Discounts</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="has_discount" value="true" id="discountCheck" {% if request.args.get('has_discount') == 'true' %}checked{% endif %}>
+                            <label class="form-check-label text-secondary" for="discountCheck" style="font-size: 0.9rem;">
+                                Discounted Only
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient w-100 mt-2">Apply Filters</button>
+                    <a href="{{ url_for('products') }}" class="btn btn-outline-light text-secondary border w-100">Reset Filters</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="col-lg-9">
+            <!-- Grid Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-extrabold mb-1" style="font-family: 'Outfit', sans-serif;">
+                        {% if request.args.get('category') %}
+                            {{ request.args.get('category') }}
+                        {% elif request.args.get('q') %}
+                            Search Results for "{{ request.args.get('q') }}"
+                        {% else %}
+                            All Products
+                        {% endif %}
+                    </h3>
+                    <p class="text-secondary mb-0" style="font-size: 0.9rem;">Showing {{ products|length }} products</p>
+                </div>
+            </div>
+
+            <!-- Products Grid Cards -->
+            <div class="row g-4">
+                {% if products %}
+                    {% for p in products %}
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <div class="glass-card product-card">
+                                {% if p.discount > 0 %}
+                                    <span class="discount-badge">{{ p.discount | int }}% OFF</span>
+                                {% endif %}
+                                <button class="wishlist-btn wishlist-toggle-btn" data-product-id="{{ p.id }}" aria-label="Add to Wishlist">
+                                    <i class="{% if p.id in wishlist_ids %}fas text-danger{% else %}far{% endif %} fa-heart"></i>
+                                </button>
+                                <div class="product-img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-category">{{ p.category }}</span>
+                                    <h6 class="product-title mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                                    <div class="rating-stars mb-2">
+                                        {% for i in range(1, 6) %}
+                                            <i class="{% if i <= p.rating %}fas{% elif i - 0.5 <= p.rating %}fas fa-star-half-alt{% else %}far{% endif %} fa-star"></i>
+                                        {% endfor %}
+                                        <span class="text-secondary ms-1" style="font-size: 0.75rem;">({{ p.rating }})</span>
+                                    </div>
+                                    <div class="price-wrapper">
+                                        {% if p.discount > 0 %}
+                                            <span class="current-price">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                            <span class="old-price">${{ "%.2f"|format(p.price) }}</span>
+                                        {% else %}
+                                            <span class="current-price">${{ "%.2f"|format(p.price) }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <button class="btn btn-gradient btn-sm mt-3 w-100 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                        <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="glass-card p-5 text-center my-4">
+                            <i class="fa-solid fa-face-frown fs-1 text-light mb-3"></i>
+                            <h5>No Products Match Your Criteria</h5>
+                            <p class="text-secondary mb-3">Try adjusting your filters or keyword query to explore other items.</p>
+                            <a href="{{ url_for('products') }}" class="btn btn-gradient">Browse All Items</a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

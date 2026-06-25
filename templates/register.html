@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | Antigravity Recs{% endblock %}
+
+{% block content %}
+<section class="py-5 d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 200px); background: linear-gradient(135deg, rgba(79,70,229,0.03) 0%, rgba(168,85,247,0.03) 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-5 animated-fade-in">
+                <div class="glass-card p-4 p-md-5 shadow-lg border-radius">
+                    <div class="text-center mb-4">
+                        <div class="avatar-placeholder bg-secondary-subtle text-purple mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fa-solid fa-user-plus" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1">Create Account</h3>
+                        <p class="text-secondary" style="font-size: 0.9rem;">Join and unlock personalized AI recommendations</p>
+                    </div>
+
+                    <form action="{{ url_for('register') }}" method="POST" class="d-flex flex-column gap-3">
+                        <div>
+                            <label for="username" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-transparent text-secondary"><i class="far fa-user"></i></span>
+                                <input type="text" name="username" id="username" class="form-control border-start-0 ps-0" placeholder="Choose username" required autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-transparent text-secondary"><i class="far fa-envelope"></i></span>
+                                <input type="email" name="email" id="email" class="form-control border-start-0 ps-0" placeholder="name@example.com" required autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="password" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-transparent text-secondary"><i class="fa-solid fa-key"></i></span>
+                                <input type="password" name="password" id="password" class="form-control border-start-0 ps-0" placeholder="Create password" required autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="confirm_password" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-transparent text-secondary"><i class="fa-solid fa-circle-check"></i></span>
+                                <input type="password" name="confirm_password" id="confirm_password" class="form-control border-start-0 ps-0" placeholder="Verify password" required autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <div class="form-check my-1">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label text-secondary" for="terms" style="font-size: 0.825rem;">
+                                I agree to the <a href="#" onclick="showToast('Mock Terms policy accepted.', 'info'); return false;" class="text-indigo text-decoration-none fw-bold">Terms of Service</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-gradient w-100 py-2.5 mt-2 fs-6">Sign Up</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-secondary mb-0" style="font-size: 0.875rem;">
+                            Already have an account? <a href="{{ url_for('login') }}" class="text-indigo text-decoration-none fw-bold">Log In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

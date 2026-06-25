@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Browsing History | Antigravity Recs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="fw-extrabold mb-0" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-clock-rotate-left text-indigo me-2"></i>My Browsing History</h2>
+        {% if history %}
+            <form action="{{ url_for('clear_history') }}" method="POST">
+                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="far fa-trash-can me-1"></i>Clear History</button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if history %}
+        <div class="row g-4">
+            {% for p in history %}
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="glass-card product-card">
+                        {% if p.discount > 0 %}
+                            <span class="discount-badge">{{ p.discount | int }}% OFF</span>
+                        {% endif %}
+                        <button class="wishlist-btn wishlist-toggle-btn" data-product-id="{{ p.id }}" aria-label="Add to Wishlist">
+                            <i class="{% if p.id in wishlist_ids %}fas text-danger{% else %}far{% endif %} fa-heart"></i>
+                        </button>
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">{{ p.category }}</span>
+                            <h6 class="product-title mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                            <div class="rating-stars mb-2">
+                                {% for i in range(1, 6) %}
+                                    <i class="{% if i <= p.rating %}fas{% elif i - 0.5 <= p.rating %}fas fa-star-half-alt{% else %}far{% endif %} fa-star"></i>
+                                {% endfor %}
+                            </div>
+                            <div class="price-wrapper">
+                                {% if p.discount > 0 %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                    <span class="old-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% else %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn btn-gradient btn-sm mt-3 w-100 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-card p-5 text-center my-4">
+            <i class="fa-solid fa-hourglass-empty display-3 text-light mb-3"></i>
+            <h4>No Browsing History Found</h4>
+            <p class="text-secondary mb-4">You have not viewed any product pages in this session yet. Explore our selection!</p>
+            <a href="{{ url_for('products') }}" class="btn btn-gradient btn-lg px-4 fs-6">Browse Shop</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

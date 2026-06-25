@@ -1,0 +1,1008 @@
+user_id,product_id,rating,review
+2,3,4,"Really great product, worth the price!"
+2,57,4,"Exactly as described, perfect!"
+2,48,3,Decent value for money.
+2,24,4,Decent product but shipping was delayed.
+2,19,3,Decent product but shipping was delayed.
+2,42,3,"It works okay, but could be better."
+2,10,4,Absolutely loved it! High quality.
+2,4,5,"Terrible experience, would not recommend."
+2,1,5,"Terrible experience, would not recommend."
+2,22,2,"Broken within a week, poor material."
+2,7,5,Satisfied with the quality and design.
+2,6,3,"Terrible experience, would not recommend."
+2,60,4,"Really great product, worth the price!"
+2,8,3,"Exactly as described, perfect!"
+2,5,4,"Terrible experience, would not recommend."
+2,44,4,Decent value for money.
+2,14,2,Disappointed with the quality.
+2,9,5,"It works okay, but could be better."
+2,30,4,"Exactly as described, perfect!"
+2,2,5,Absolutely loved it! High quality.
+3,36,5,Satisfied with the quality and design.
+3,39,4,"Really great product, worth the price!"
+3,34,3,"Really great product, worth the price!"
+3,45,4,"It works okay, but could be better."
+3,37,4,"It works okay, but could be better."
+3,42,3,"Exactly as described, perfect!"
+3,30,1,Disappointed with the quality.
+3,54,2,"Not as described, returning it."
+3,4,1,"Not as described, returning it."
+3,35,5,"Really great product, worth the price!"
+3,38,3,Absolutely loved it! High quality.
+3,11,3,"Exactly as described, perfect!"
+3,31,4,"It works okay, but could be better."
+3,14,3,Satisfied with the quality and design.
+3,33,5,Decent product but shipping was delayed.
+3,15,3,Absolutely loved it! High quality.
+3,40,5,Satisfied with the quality and design.
+3,32,5,"Really great product, worth the price!"
+3,57,2,"Not as described, returning it."
+3,6,1,Did not meet my expectations.
+4,28,3,Decent value for money.
+4,26,4,"Really great product, worth the price!"
+4,25,5,Absolutely loved it! High quality.
+4,54,2,Too expensive for what it offers.
+4,24,4,"Really great product, worth the price!"
+4,23,5,Absolutely loved it! High quality.
+4,42,4,"It works okay, but could be better."
+4,51,4,Decent product but shipping was delayed.
+4,59,3,"Terrible experience, would not recommend."
+4,43,1,Did not meet my expectations.
+4,47,3,"It works okay, but could be better."
+4,27,3,Absolutely loved it! High quality.
+4,30,3,"Really great product, worth the price!"
+4,36,3,"Exactly as described, perfect!"
+4,21,5,"Terrible experience, would not recommend."
+4,33,4,Decent value for money.
+4,18,3,"Really great product, worth the price!"
+4,29,5,Decent product but shipping was delayed.
+4,9,3,Decent value for money.
+4,22,5,Absolutely loved it! High quality.
+5,45,4,"Exactly as described, perfect!"
+5,8,3,"Terrible experience, would not recommend."
+5,55,5,Absolutely loved it! High quality.
+5,53,5,"Exactly as described, perfect!"
+5,57,4,Decent value for money.
+5,43,2,"Not as described, returning it."
+5,56,5,Absolutely loved it! High quality.
+5,51,3,"Really great product, worth the price!"
+5,44,1,Did not meet my expectations.
+5,58,4,"Really great product, worth the price!"
+5,13,3,Absolutely loved it! High quality.
+5,59,4,Decent value for money.
+5,39,4,"Exactly as described, perfect!"
+5,21,2,Too expensive for what it offers.
+5,32,4,"Really great product, worth the price!"
+5,24,2,"Broken within a week, poor material."
+5,60,4,Absolutely loved it! High quality.
+5,54,4,"Really great product, worth the price!"
+5,52,5,"Terrible experience, would not recommend."
+5,42,1,"Broken within a week, poor material."
+6,11,5,Decent value for money.
+6,14,5,"Terrible experience, would not recommend."
+6,15,5,Absolutely loved it! High quality.
+6,23,3,"Terrible experience, would not recommend."
+6,25,2,"Not as described, returning it."
+6,12,5,"Exactly as described, perfect!"
+6,17,5,Decent value for money.
+6,18,3,"Really great product, worth the price!"
+6,16,4,Satisfied with the quality and design.
+6,58,2,Did not meet my expectations.
+6,48,1,"Broken within a week, poor material."
+6,60,4,"Terrible experience, would not recommend."
+6,21,4,"It works okay, but could be better."
+6,19,4,Satisfied with the quality and design.
+6,35,3,"Really great product, worth the price!"
+6,10,3,"Really great product, worth the price!"
+6,9,3,"It works okay, but could be better."
+6,7,1,Disappointed with the quality.
+6,22,2,Did not meet my expectations.
+6,27,3,"Really great product, worth the price!"
+6,20,5,"Exactly as described, perfect!"
+6,13,5,"Terrible experience, would not recommend."
+7,30,3,Decent value for money.
+7,6,5,Satisfied with the quality and design.
+7,34,4,"Terrible experience, would not recommend."
+7,24,3,Decent value for money.
+7,5,5,"It works okay, but could be better."
+7,3,4,Satisfied with the quality and design.
+7,2,4,Decent value for money.
+7,23,3,Decent product but shipping was delayed.
+7,44,4,"Really great product, worth the price!"
+7,9,5,Decent value for money.
+7,8,5,Decent product but shipping was delayed.
+7,18,3,Decent product but shipping was delayed.
+7,4,5,"Really great product, worth the price!"
+7,1,4,"Terrible experience, would not recommend."
+7,7,4,"It works okay, but could be better."
+7,35,1,Too expensive for what it offers.
+7,10,5,Satisfied with the quality and design.
+7,38,1,Did not meet my expectations.
+8,44,4,Satisfied with the quality and design.
+8,43,5,"Really great product, worth the price!"
+8,59,4,Absolutely loved it! High quality.
+8,48,5,Decent value for money.
+8,21,3,Decent product but shipping was delayed.
+8,33,3,Decent product but shipping was delayed.
+8,50,5,"Really great product, worth the price!"
+8,46,5,"Terrible experience, would not recommend."
+8,42,3,"Really great product, worth the price!"
+8,41,4,Decent product but shipping was delayed.
+8,12,3,"Really great product, worth the price!"
+8,23,3,"Exactly as described, perfect!"
+8,4,2,"Not as described, returning it."
+8,47,3,"It works okay, but could be better."
+8,25,3,Decent product but shipping was delayed.
+8,6,4,"Terrible experience, would not recommend."
+8,45,4,Absolutely loved it! High quality.
+8,53,4,Absolutely loved it! High quality.
+8,49,3,Decent value for money.
+8,34,4,Absolutely loved it! High quality.
+8,22,3,Decent value for money.
+9,37,3,Absolutely loved it! High quality.
+9,14,1,"Broken within a week, poor material."
+9,44,3,Absolutely loved it! High quality.
+9,47,4,Decent product but shipping was delayed.
+9,31,5,Decent product but shipping was delayed.
+9,55,3,Satisfied with the quality and design.
+9,7,1,Disappointed with the quality.
+9,33,5,"It works okay, but could be better."
+9,35,4,"Really great product, worth the price!"
+9,38,4,"Really great product, worth the price!"
+9,8,1,"Broken within a week, poor material."
+9,36,3,Absolutely loved it! High quality.
+9,39,5,Decent value for money.
+9,32,5,Satisfied with the quality and design.
+9,40,4,"It works okay, but could be better."
+9,34,4,"Really great product, worth the price!"
+9,28,3,Decent value for money.
+9,48,2,"Not as described, returning it."
+10,39,1,Did not meet my expectations.
+10,8,1,Did not meet my expectations.
+10,26,5,"Terrible experience, would not recommend."
+10,21,5,"Really great product, worth the price!"
+10,29,4,Absolutely loved it! High quality.
+10,28,3,Decent product but shipping was delayed.
+10,22,5,"Terrible experience, would not recommend."
+10,33,3,"Terrible experience, would not recommend."
+10,25,5,"Terrible experience, would not recommend."
+10,30,5,"Exactly as described, perfect!"
+10,18,4,"Terrible experience, would not recommend."
+10,27,5,Absolutely loved it! High quality.
+10,19,3,Decent value for money.
+10,23,3,Decent product but shipping was delayed.
+10,41,3,"It works okay, but could be better."
+10,53,3,Satisfied with the quality and design.
+10,7,3,"Really great product, worth the price!"
+10,24,5,"Terrible experience, would not recommend."
+10,55,3,"Really great product, worth the price!"
+11,21,3,Satisfied with the quality and design.
+11,18,2,Did not meet my expectations.
+11,29,4,Absolutely loved it! High quality.
+11,34,4,Absolutely loved it! High quality.
+11,30,5,"Exactly as described, perfect!"
+11,25,5,"It works okay, but could be better."
+11,13,3,Decent product but shipping was delayed.
+11,8,2,"Not as described, returning it."
+11,11,4,"Exactly as described, perfect!"
+11,40,4,"Terrible experience, would not recommend."
+11,22,5,"Really great product, worth the price!"
+11,27,3,"Exactly as described, perfect!"
+11,23,4,"It works okay, but could be better."
+11,24,4,"It works okay, but could be better."
+11,7,2,"Broken within a week, poor material."
+11,28,4,"It works okay, but could be better."
+11,54,1,Disappointed with the quality.
+11,57,1,Did not meet my expectations.
+11,26,4,Absolutely loved it! High quality.
+12,14,5,Decent product but shipping was delayed.
+12,15,5,Absolutely loved it! High quality.
+12,5,3,"It works okay, but could be better."
+12,18,4,"Really great product, worth the price!"
+12,43,2,"Not as described, returning it."
+12,45,4,Decent product but shipping was delayed.
+12,9,3,"Exactly as described, perfect!"
+12,20,4,Decent product but shipping was delayed.
+12,36,1,"Broken within a week, poor material."
+12,12,5,"Really great product, worth the price!"
+12,35,4,"Really great product, worth the price!"
+12,17,4,"Terrible experience, would not recommend."
+12,57,2,"Broken within a week, poor material."
+12,11,5,"It works okay, but could be better."
+12,13,4,Decent product but shipping was delayed.
+12,49,1,Disappointed with the quality.
+12,40,3,Decent value for money.
+12,16,5,"Really great product, worth the price!"
+12,54,4,Satisfied with the quality and design.
+12,19,3,Satisfied with the quality and design.
+12,2,3,Decent product but shipping was delayed.
+13,3,3,"It works okay, but could be better."
+13,43,4,Absolutely loved it! High quality.
+13,10,3,"It works okay, but could be better."
+13,55,4,"Really great product, worth the price!"
+13,2,5,Satisfied with the quality and design.
+13,45,2,"Not as described, returning it."
+13,23,3,Decent product but shipping was delayed.
+13,16,4,Decent value for money.
+13,4,5,"Really great product, worth the price!"
+13,6,5,"It works okay, but could be better."
+13,28,2,Disappointed with the quality.
+13,8,5,"It works okay, but could be better."
+13,60,3,"Exactly as described, perfect!"
+13,36,2,"Broken within a week, poor material."
+13,53,3,"Terrible experience, would not recommend."
+13,9,5,Decent value for money.
+13,52,3,"Terrible experience, would not recommend."
+13,1,5,"Really great product, worth the price!"
+13,5,5,Decent product but shipping was delayed.
+13,7,4,Decent product but shipping was delayed.
+14,10,1,Disappointed with the quality.
+14,59,3,Absolutely loved it! High quality.
+14,60,5,Decent value for money.
+14,5,2,"Not as described, returning it."
+14,52,5,"It works okay, but could be better."
+14,51,5,"It works okay, but could be better."
+14,27,4,"Exactly as described, perfect!"
+14,14,3,"Terrible experience, would not recommend."
+14,58,3,Absolutely loved it! High quality.
+14,56,5,Satisfied with the quality and design.
+14,49,4,Satisfied with the quality and design.
+14,16,2,"Not as described, returning it."
+14,57,5,Satisfied with the quality and design.
+14,55,3,"Really great product, worth the price!"
+14,54,5,Decent product but shipping was delayed.
+14,42,4,"It works okay, but could be better."
+14,2,2,"Not as described, returning it."
+14,24,3,Absolutely loved it! High quality.
+14,35,3,"It works okay, but could be better."
+14,53,4,"Really great product, worth the price!"
+15,58,4,Decent value for money.
+15,44,2,"Broken within a week, poor material."
+15,27,3,Absolutely loved it! High quality.
+15,6,2,Disappointed with the quality.
+15,25,4,"Terrible experience, would not recommend."
+15,46,4,Absolutely loved it! High quality.
+15,11,1,"Broken within a week, poor material."
+15,22,5,"Really great product, worth the price!"
+15,14,1,Too expensive for what it offers.
+15,30,4,"Really great product, worth the price!"
+15,21,4,Absolutely loved it! High quality.
+15,55,2,Did not meet my expectations.
+15,29,4,Decent value for money.
+15,17,4,"Exactly as described, perfect!"
+15,53,4,"Exactly as described, perfect!"
+15,23,4,"Terrible experience, would not recommend."
+15,24,5,Decent value for money.
+15,28,4,"Terrible experience, would not recommend."
+15,26,5,"Really great product, worth the price!"
+15,8,1,Too expensive for what it offers.
+16,52,4,"It works okay, but could be better."
+16,53,5,"Terrible experience, would not recommend."
+16,38,4,"Terrible experience, would not recommend."
+16,54,3,Decent value for money.
+16,60,5,Absolutely loved it! High quality.
+16,16,3,Satisfied with the quality and design.
+16,42,4,Decent product but shipping was delayed.
+16,58,5,Absolutely loved it! High quality.
+16,36,2,"Broken within a week, poor material."
+16,8,4,"Exactly as described, perfect!"
+16,3,4,Decent value for money.
+16,55,3,Decent value for money.
+16,59,5,Decent product but shipping was delayed.
+16,18,1,Disappointed with the quality.
+16,34,4,"Terrible experience, would not recommend."
+16,51,4,"Terrible experience, would not recommend."
+16,4,1,Disappointed with the quality.
+16,31,4,Absolutely loved it! High quality.
+16,40,4,Decent product but shipping was delayed.
+16,35,3,Absolutely loved it! High quality.
+16,57,4,Decent value for money.
+16,56,5,Absolutely loved it! High quality.
+17,43,3,"Exactly as described, perfect!"
+17,44,4,Absolutely loved it! High quality.
+17,59,4,"Terrible experience, would not recommend."
+17,47,5,Decent product but shipping was delayed.
+17,8,1,Disappointed with the quality.
+17,49,4,"Really great product, worth the price!"
+17,1,1,Disappointed with the quality.
+17,46,4,Decent product but shipping was delayed.
+17,14,1,"Broken within a week, poor material."
+17,23,4,Absolutely loved it! High quality.
+17,50,5,"Exactly as described, perfect!"
+17,6,2,"Broken within a week, poor material."
+17,4,3,"It works okay, but could be better."
+17,25,2,Did not meet my expectations.
+17,45,3,"Exactly as described, perfect!"
+17,48,4,Satisfied with the quality and design.
+17,38,4,"It works okay, but could be better."
+17,42,4,Satisfied with the quality and design.
+17,17,4,Absolutely loved it! High quality.
+17,34,4,Decent product but shipping was delayed.
+17,41,5,"Really great product, worth the price!"
+18,59,4,"Really great product, worth the price!"
+18,4,5,"It works okay, but could be better."
+18,51,3,"Terrible experience, would not recommend."
+18,49,1,"Not as described, returning it."
+18,34,1,Disappointed with the quality.
+18,9,3,Satisfied with the quality and design.
+18,6,5,Decent value for money.
+18,8,3,"It works okay, but could be better."
+18,58,3,Absolutely loved it! High quality.
+18,5,4,Satisfied with the quality and design.
+18,3,5,Satisfied with the quality and design.
+18,16,4,"Terrible experience, would not recommend."
+18,1,5,"Terrible experience, would not recommend."
+18,44,3,"Really great product, worth the price!"
+18,57,3,"It works okay, but could be better."
+18,18,2,"Not as described, returning it."
+18,23,4,Decent value for money.
+18,10,4,"It works okay, but could be better."
+18,37,4,"Really great product, worth the price!"
+18,2,5,Absolutely loved it! High quality.
+18,7,4,Decent value for money.
+18,32,4,"It works okay, but could be better."
+19,35,5,"Terrible experience, would not recommend."
+19,33,3,"Terrible experience, would not recommend."
+19,31,5,"It works okay, but could be better."
+19,32,5,Absolutely loved it! High quality.
+19,43,2,Too expensive for what it offers.
+19,12,3,"It works okay, but could be better."
+19,2,2,Did not meet my expectations.
+19,28,4,"Really great product, worth the price!"
+19,9,4,"Really great product, worth the price!"
+19,39,4,Decent product but shipping was delayed.
+19,6,2,"Not as described, returning it."
+19,36,4,Decent value for money.
+19,38,4,Satisfied with the quality and design.
+19,26,4,"It works okay, but could be better."
+19,20,3,Decent value for money.
+19,37,4,"It works okay, but could be better."
+19,40,5,"It works okay, but could be better."
+19,34,3,Satisfied with the quality and design.
+19,50,2,"Not as described, returning it."
+19,18,1,Too expensive for what it offers.
+20,1,1,Disappointed with the quality.
+20,39,3,Decent value for money.
+20,25,3,"It works okay, but could be better."
+20,23,2,"Broken within a week, poor material."
+20,54,3,Absolutely loved it! High quality.
+20,22,1,Disappointed with the quality.
+20,55,4,Satisfied with the quality and design.
+20,53,4,Absolutely loved it! High quality.
+20,60,4,Decent product but shipping was delayed.
+20,8,1,"Not as described, returning it."
+20,59,5,"Really great product, worth the price!"
+20,56,4,"Terrible experience, would not recommend."
+20,24,4,Absolutely loved it! High quality.
+20,57,4,Decent value for money.
+20,51,4,"Exactly as described, perfect!"
+20,36,4,Satisfied with the quality and design.
+20,20,1,"Not as described, returning it."
+20,45,3,Decent value for money.
+20,52,3,"It works okay, but could be better."
+20,58,5,Absolutely loved it! High quality.
+20,21,4,Satisfied with the quality and design.
+21,24,4,Absolutely loved it! High quality.
+21,31,5,"Terrible experience, would not recommend."
+21,10,2,Did not meet my expectations.
+21,37,5,"Exactly as described, perfect!"
+21,39,4,"It works okay, but could be better."
+21,11,3,"It works okay, but could be better."
+21,40,5,"It works okay, but could be better."
+21,35,4,"Terrible experience, would not recommend."
+21,30,3,"Terrible experience, would not recommend."
+21,38,4,Absolutely loved it! High quality.
+21,59,2,"Broken within a week, poor material."
+21,32,5,Satisfied with the quality and design.
+21,9,4,Decent value for money.
+21,36,5,Absolutely loved it! High quality.
+21,33,5,Decent product but shipping was delayed.
+21,4,2,"Not as described, returning it."
+21,41,3,Decent value for money.
+21,23,4,"Terrible experience, would not recommend."
+21,34,3,"Really great product, worth the price!"
+22,26,5,"Really great product, worth the price!"
+22,22,5,Decent value for money.
+22,27,5,"Exactly as described, perfect!"
+22,37,2,Did not meet my expectations.
+22,45,4,Decent product but shipping was delayed.
+22,21,4,"Terrible experience, would not recommend."
+22,15,2,"Broken within a week, poor material."
+22,28,4,"It works okay, but could be better."
+22,32,3,"It works okay, but could be better."
+22,19,3,Absolutely loved it! High quality.
+22,58,3,"Terrible experience, would not recommend."
+22,33,3,Satisfied with the quality and design.
+22,29,4,Decent value for money.
+22,25,4,"Terrible experience, would not recommend."
+22,30,5,"Really great product, worth the price!"
+22,48,2,Disappointed with the quality.
+22,23,5,"Terrible experience, would not recommend."
+22,24,5,"Exactly as described, perfect!"
+23,36,3,"Really great product, worth the price!"
+23,18,1,Disappointed with the quality.
+23,35,5,"It works okay, but could be better."
+23,37,3,"Terrible experience, would not recommend."
+23,34,4,Satisfied with the quality and design.
+23,13,3,Decent product but shipping was delayed.
+23,55,1,Disappointed with the quality.
+23,10,2,"Broken within a week, poor material."
+23,57,2,Disappointed with the quality.
+23,38,5,Absolutely loved it! High quality.
+23,14,3,Decent product but shipping was delayed.
+23,32,3,"Terrible experience, would not recommend."
+23,39,5,Satisfied with the quality and design.
+23,31,4,"Really great product, worth the price!"
+23,40,3,Decent value for money.
+23,56,2,Did not meet my expectations.
+23,33,5,"Really great product, worth the price!"
+23,12,4,"Exactly as described, perfect!"
+23,59,4,"Exactly as described, perfect!"
+23,48,2,"Broken within a week, poor material."
+24,11,5,"Exactly as described, perfect!"
+24,17,3,Absolutely loved it! High quality.
+24,28,4,Decent value for money.
+24,20,4,"Really great product, worth the price!"
+24,14,3,Satisfied with the quality and design.
+24,35,4,Decent product but shipping was delayed.
+24,55,2,"Broken within a week, poor material."
+24,16,4,Satisfied with the quality and design.
+24,13,4,"Really great product, worth the price!"
+24,15,5,"Really great product, worth the price!"
+24,12,4,Decent product but shipping was delayed.
+24,57,1,Disappointed with the quality.
+24,21,3,"It works okay, but could be better."
+24,24,2,"Not as described, returning it."
+24,18,4,"Terrible experience, would not recommend."
+24,22,2,Did not meet my expectations.
+24,60,3,Absolutely loved it! High quality.
+24,19,5,Decent value for money.
+24,29,4,Satisfied with the quality and design.
+25,60,4,"It works okay, but could be better."
+25,19,4,"Terrible experience, would not recommend."
+25,56,4,Decent product but shipping was delayed.
+25,59,5,"Exactly as described, perfect!"
+25,51,5,"Terrible experience, would not recommend."
+25,42,4,Satisfied with the quality and design.
+25,29,3,"Really great product, worth the price!"
+25,16,3,Decent product but shipping was delayed.
+25,27,2,Did not meet my expectations.
+25,57,5,Decent product but shipping was delayed.
+25,53,5,"Really great product, worth the price!"
+25,58,5,"It works okay, but could be better."
+25,33,3,Decent value for money.
+25,8,4,Satisfied with the quality and design.
+25,2,4,"Really great product, worth the price!"
+25,44,4,Satisfied with the quality and design.
+25,52,4,Decent value for money.
+25,55,4,"Exactly as described, perfect!"
+25,54,5,"It works okay, but could be better."
+25,49,4,"Exactly as described, perfect!"
+26,1,2,"Broken within a week, poor material."
+26,55,5,"It works okay, but could be better."
+26,26,2,"Not as described, returning it."
+26,38,2,Disappointed with the quality.
+26,56,4,"Really great product, worth the price!"
+26,57,3,Decent product but shipping was delayed.
+26,2,4,"Exactly as described, perfect!"
+26,53,4,"Terrible experience, would not recommend."
+26,28,4,"Really great product, worth the price!"
+26,52,4,Satisfied with the quality and design.
+26,13,4,"Terrible experience, would not recommend."
+26,59,5,"Terrible experience, would not recommend."
+26,4,3,"Terrible experience, would not recommend."
+26,5,4,"Terrible experience, would not recommend."
+26,60,3,Satisfied with the quality and design.
+26,12,1,"Not as described, returning it."
+26,29,3,"It works okay, but could be better."
+26,51,4,"Exactly as described, perfect!"
+26,58,3,"It works okay, but could be better."
+26,37,3,Absolutely loved it! High quality.
+26,54,4,Decent product but shipping was delayed.
+27,22,5,"Really great product, worth the price!"
+27,26,5,"Really great product, worth the price!"
+27,34,3,Decent product but shipping was delayed.
+27,30,4,"Exactly as described, perfect!"
+27,25,3,Absolutely loved it! High quality.
+27,33,3,"Really great product, worth the price!"
+27,10,2,Too expensive for what it offers.
+27,21,4,"Exactly as described, perfect!"
+27,56,4,"Exactly as described, perfect!"
+27,27,5,"It works okay, but could be better."
+27,35,3,Decent value for money.
+27,23,3,"It works okay, but could be better."
+27,17,3,Decent value for money.
+27,28,5,Absolutely loved it! High quality.
+27,29,5,Absolutely loved it! High quality.
+27,51,3,"Exactly as described, perfect!"
+27,24,5,"It works okay, but could be better."
+27,50,4,Decent product but shipping was delayed.
+27,7,4,Decent product but shipping was delayed.
+28,13,2,Too expensive for what it offers.
+28,30,3,"Terrible experience, would not recommend."
+28,54,4,"Exactly as described, perfect!"
+28,34,4,"It works okay, but could be better."
+28,50,2,Did not meet my expectations.
+28,25,5,"Exactly as described, perfect!"
+28,56,4,Satisfied with the quality and design.
+28,28,4,"Terrible experience, would not recommend."
+28,21,5,"Terrible experience, would not recommend."
+28,23,5,Absolutely loved it! High quality.
+28,29,5,"Really great product, worth the price!"
+28,24,5,Satisfied with the quality and design.
+28,18,2,Too expensive for what it offers.
+28,27,4,Absolutely loved it! High quality.
+28,36,2,"Not as described, returning it."
+28,52,3,"Really great product, worth the price!"
+28,22,5,"Really great product, worth the price!"
+28,26,5,Decent value for money.
+28,39,3,"Terrible experience, would not recommend."
+29,40,4,Decent value for money.
+29,39,5,Decent value for money.
+29,6,4,Decent value for money.
+29,27,4,Decent value for money.
+29,32,5,"Exactly as described, perfect!"
+29,58,4,"It works okay, but could be better."
+29,46,1,Too expensive for what it offers.
+29,51,3,"Exactly as described, perfect!"
+29,17,2,Too expensive for what it offers.
+29,1,2,Disappointed with the quality.
+29,34,4,"It works okay, but could be better."
+29,57,1,"Not as described, returning it."
+29,36,3,Absolutely loved it! High quality.
+29,52,3,Decent product but shipping was delayed.
+29,38,5,"It works okay, but could be better."
+29,33,5,Satisfied with the quality and design.
+29,30,1,Did not meet my expectations.
+29,2,4,Decent value for money.
+29,37,3,"Terrible experience, would not recommend."
+29,35,5,Satisfied with the quality and design.
+29,31,5,"Terrible experience, would not recommend."
+30,36,4,Satisfied with the quality and design.
+30,3,5,Decent product but shipping was delayed.
+30,51,3,"Exactly as described, perfect!"
+30,8,4,Absolutely loved it! High quality.
+30,5,4,"Really great product, worth the price!"
+30,34,3,"Exactly as described, perfect!"
+30,7,5,"It works okay, but could be better."
+30,10,3,Satisfied with the quality and design.
+30,6,4,Satisfied with the quality and design.
+30,37,1,Too expensive for what it offers.
+30,40,1,Disappointed with the quality.
+30,53,3,Absolutely loved it! High quality.
+30,9,5,"It works okay, but could be better."
+30,1,4,Decent value for money.
+30,4,5,"It works okay, but could be better."
+30,56,1,Did not meet my expectations.
+30,2,5,Absolutely loved it! High quality.
+30,35,3,Decent value for money.
+30,17,2,"Broken within a week, poor material."
+30,58,4,"Really great product, worth the price!"
+31,12,4,"It works okay, but could be better."
+31,32,1,"Not as described, returning it."
+31,37,3,Decent value for money.
+31,60,4,"Really great product, worth the price!"
+31,13,5,Absolutely loved it! High quality.
+31,22,1,"Broken within a week, poor material."
+31,27,4,Decent value for money.
+31,16,4,Decent product but shipping was delayed.
+31,17,4,Satisfied with the quality and design.
+31,56,2,Too expensive for what it offers.
+31,50,3,Decent value for money.
+31,11,4,"Terrible experience, would not recommend."
+31,18,3,Absolutely loved it! High quality.
+31,44,4,Absolutely loved it! High quality.
+31,14,3,"Terrible experience, would not recommend."
+31,20,4,"Exactly as described, perfect!"
+31,15,5,Decent value for money.
+31,59,3,Decent value for money.
+31,28,1,Did not meet my expectations.
+31,19,5,"Terrible experience, would not recommend."
+31,2,2,"Broken within a week, poor material."
+32,4,1,Did not meet my expectations.
+32,44,5,Satisfied with the quality and design.
+32,13,3,Decent value for money.
+32,45,4,"Terrible experience, would not recommend."
+32,46,5,"It works okay, but could be better."
+32,14,2,Did not meet my expectations.
+32,48,5,"Really great product, worth the price!"
+32,6,3,Satisfied with the quality and design.
+32,34,4,Decent value for money.
+32,58,1,Did not meet my expectations.
+32,47,4,"Exactly as described, perfect!"
+32,49,4,"Exactly as described, perfect!"
+32,3,1,Did not meet my expectations.
+32,43,5,"Really great product, worth the price!"
+32,41,4,"It works okay, but could be better."
+32,50,4,"Terrible experience, would not recommend."
+32,42,5,Satisfied with the quality and design.
+32,60,4,Decent value for money.
+32,16,4,"Exactly as described, perfect!"
+33,14,5,"Really great product, worth the price!"
+33,50,1,"Not as described, returning it."
+33,30,3,Absolutely loved it! High quality.
+33,43,3,Absolutely loved it! High quality.
+33,13,4,Satisfied with the quality and design.
+33,36,3,"Exactly as described, perfect!"
+33,54,2,Did not meet my expectations.
+33,15,4,Absolutely loved it! High quality.
+33,20,3,"Terrible experience, would not recommend."
+33,11,5,Absolutely loved it! High quality.
+33,47,3,"It works okay, but could be better."
+33,56,2,Too expensive for what it offers.
+33,27,3,"It works okay, but could be better."
+33,19,5,Satisfied with the quality and design.
+33,17,4,"It works okay, but could be better."
+33,16,4,"Terrible experience, would not recommend."
+33,12,5,"It works okay, but could be better."
+33,31,4,"Terrible experience, would not recommend."
+33,18,4,Decent value for money.
+33,22,4,Absolutely loved it! High quality.
+33,40,1,"Broken within a week, poor material."
+33,59,3,Decent product but shipping was delayed.
+34,20,4,Decent value for money.
+34,10,3,"Terrible experience, would not recommend."
+34,44,2,"Broken within a week, poor material."
+34,6,2,"Broken within a week, poor material."
+34,42,4,Decent value for money.
+34,13,3,"Terrible experience, would not recommend."
+34,38,3,"Exactly as described, perfect!"
+34,18,5,Satisfied with the quality and design.
+34,15,4,Absolutely loved it! High quality.
+34,17,4,Satisfied with the quality and design.
+34,12,4,"Terrible experience, would not recommend."
+34,11,5,Satisfied with the quality and design.
+34,22,2,"Not as described, returning it."
+34,57,2,Disappointed with the quality.
+34,46,1,"Broken within a week, poor material."
+34,45,2,Disappointed with the quality.
+34,19,4,Decent value for money.
+34,16,4,"Really great product, worth the price!"
+34,56,2,"Broken within a week, poor material."
+34,14,4,"Really great product, worth the price!"
+35,9,5,"Exactly as described, perfect!"
+35,51,1,Too expensive for what it offers.
+35,4,5,Absolutely loved it! High quality.
+35,11,1,"Broken within a week, poor material."
+35,59,2,Disappointed with the quality.
+35,3,4,"Exactly as described, perfect!"
+35,23,4,Satisfied with the quality and design.
+35,6,5,"It works okay, but could be better."
+35,38,1,"Not as described, returning it."
+35,2,3,"Terrible experience, would not recommend."
+35,19,3,"It works okay, but could be better."
+35,12,3,Decent value for money.
+35,5,3,Absolutely loved it! High quality.
+35,35,3,Absolutely loved it! High quality.
+35,7,5,"Really great product, worth the price!"
+35,10,5,"Terrible experience, would not recommend."
+35,32,4,Absolutely loved it! High quality.
+35,8,3,Absolutely loved it! High quality.
+35,49,4,Satisfied with the quality and design.
+35,1,4,Absolutely loved it! High quality.
+35,56,3,Satisfied with the quality and design.
+35,31,3,"Terrible experience, would not recommend."
+36,8,5,"Really great product, worth the price!"
+36,22,4,Decent value for money.
+36,16,2,"Broken within a week, poor material."
+36,43,1,Disappointed with the quality.
+36,2,5,Absolutely loved it! High quality.
+36,48,4,Satisfied with the quality and design.
+36,47,1,Did not meet my expectations.
+36,51,2,"Broken within a week, poor material."
+36,6,5,Satisfied with the quality and design.
+36,9,4,Decent value for money.
+36,4,5,Decent product but shipping was delayed.
+36,10,3,"It works okay, but could be better."
+36,7,5,Satisfied with the quality and design.
+36,53,3,"Terrible experience, would not recommend."
+36,44,1,Did not meet my expectations.
+36,3,4,Absolutely loved it! High quality.
+36,1,4,Decent value for money.
+36,5,5,Satisfied with the quality and design.
+37,10,4,Satisfied with the quality and design.
+37,20,4,"Terrible experience, would not recommend."
+37,13,1,"Not as described, returning it."
+37,26,5,"Really great product, worth the price!"
+37,18,3,"Exactly as described, perfect!"
+37,39,3,Decent value for money.
+37,25,5,Absolutely loved it! High quality.
+37,23,4,"Exactly as described, perfect!"
+37,24,5,Decent value for money.
+37,19,1,Too expensive for what it offers.
+37,22,3,"Really great product, worth the price!"
+37,30,4,"It works okay, but could be better."
+37,58,2,Did not meet my expectations.
+37,27,5,Decent product but shipping was delayed.
+37,45,4,Satisfied with the quality and design.
+37,28,4,Satisfied with the quality and design.
+37,60,1,"Not as described, returning it."
+37,17,3,Decent value for money.
+37,21,3,Decent value for money.
+37,29,3,Satisfied with the quality and design.
+37,3,3,Satisfied with the quality and design.
+38,24,4,Absolutely loved it! High quality.
+38,44,2,"Not as described, returning it."
+38,45,4,"It works okay, but could be better."
+38,16,4,Decent product but shipping was delayed.
+38,17,1,Did not meet my expectations.
+38,4,3,"It works okay, but could be better."
+38,23,4,"It works okay, but could be better."
+38,40,4,"Exactly as described, perfect!"
+38,60,2,Did not meet my expectations.
+38,42,4,"It works okay, but could be better."
+38,32,1,Too expensive for what it offers.
+38,27,3,"Terrible experience, would not recommend."
+38,30,4,"Terrible experience, would not recommend."
+38,26,5,Decent value for money.
+38,31,1,Did not meet my expectations.
+38,22,3,"Really great product, worth the price!"
+38,49,3,"Exactly as described, perfect!"
+38,29,4,"It works okay, but could be better."
+38,28,4,Decent product but shipping was delayed.
+38,21,5,Decent value for money.
+38,25,5,Absolutely loved it! High quality.
+39,4,5,Decent value for money.
+39,3,5,Decent product but shipping was delayed.
+39,8,4,Decent product but shipping was delayed.
+39,10,3,Absolutely loved it! High quality.
+39,42,4,Decent product but shipping was delayed.
+39,9,4,"Exactly as described, perfect!"
+39,59,1,Did not meet my expectations.
+39,35,4,Satisfied with the quality and design.
+39,49,4,"It works okay, but could be better."
+39,29,4,"Terrible experience, would not recommend."
+39,15,3,Decent value for money.
+39,7,4,Absolutely loved it! High quality.
+39,51,3,"Exactly as described, perfect!"
+39,5,5,Decent value for money.
+39,2,5,"Terrible experience, would not recommend."
+39,12,3,Decent value for money.
+39,1,5,"Terrible experience, would not recommend."
+39,20,4,"Exactly as described, perfect!"
+39,11,3,Decent product but shipping was delayed.
+39,6,5,Satisfied with the quality and design.
+40,12,1,"Broken within a week, poor material."
+40,52,5,"Really great product, worth the price!"
+40,50,4,"Exactly as described, perfect!"
+40,54,5,Absolutely loved it! High quality.
+40,60,4,Decent product but shipping was delayed.
+40,19,3,"It works okay, but could be better."
+40,32,4,Decent value for money.
+40,57,5,Satisfied with the quality and design.
+40,58,5,"Really great product, worth the price!"
+40,11,1,Too expensive for what it offers.
+40,55,4,"It works okay, but could be better."
+40,41,4,Absolutely loved it! High quality.
+40,53,5,Decent product but shipping was delayed.
+40,59,5,Decent product but shipping was delayed.
+40,56,5,Satisfied with the quality and design.
+40,24,2,"Not as described, returning it."
+40,44,4,"Terrible experience, would not recommend."
+40,40,2,Disappointed with the quality.
+40,51,5,Satisfied with the quality and design.
+40,48,1,"Not as described, returning it."
+41,31,4,Decent value for money.
+41,42,5,"Exactly as described, perfect!"
+41,47,5,"It works okay, but could be better."
+41,40,3,Satisfied with the quality and design.
+41,17,2,Too expensive for what it offers.
+41,38,3,"Exactly as described, perfect!"
+41,43,5,Satisfied with the quality and design.
+41,44,5,"It works okay, but could be better."
+41,30,2,"Broken within a week, poor material."
+41,45,4,Absolutely loved it! High quality.
+41,18,2,Disappointed with the quality.
+41,23,2,Disappointed with the quality.
+41,52,4,Absolutely loved it! High quality.
+41,48,3,"Terrible experience, would not recommend."
+41,51,3,Absolutely loved it! High quality.
+41,41,5,"It works okay, but could be better."
+41,49,5,"It works okay, but could be better."
+41,46,5,"It works okay, but could be better."
+41,50,5,"Terrible experience, would not recommend."
+42,56,4,Satisfied with the quality and design.
+42,29,4,"Terrible experience, would not recommend."
+42,25,5,Decent value for money.
+42,21,5,"Really great product, worth the price!"
+42,51,4,Decent product but shipping was delayed.
+42,12,4,Decent value for money.
+42,13,3,"Exactly as described, perfect!"
+42,36,4,"It works okay, but could be better."
+42,40,4,"Exactly as described, perfect!"
+42,22,4,Satisfied with the quality and design.
+42,57,4,"Really great product, worth the price!"
+42,55,3,Absolutely loved it! High quality.
+42,27,5,"It works okay, but could be better."
+42,17,2,"Broken within a week, poor material."
+42,26,5,Decent product but shipping was delayed.
+42,10,3,"Terrible experience, would not recommend."
+42,30,5,Decent value for money.
+42,24,5,Satisfied with the quality and design.
+42,23,5,"Really great product, worth the price!"
+42,3,3,"Exactly as described, perfect!"
+42,45,4,Decent product but shipping was delayed.
+42,28,5,Decent product but shipping was delayed.
+43,42,4,"Exactly as described, perfect!"
+43,46,5,Decent value for money.
+43,40,4,"Exactly as described, perfect!"
+43,43,5,"Really great product, worth the price!"
+43,3,4,Decent value for money.
+43,47,3,"It works okay, but could be better."
+43,32,1,"Broken within a week, poor material."
+43,50,3,"Exactly as described, perfect!"
+43,29,2,"Not as described, returning it."
+43,44,3,Absolutely loved it! High quality.
+43,26,2,"Broken within a week, poor material."
+43,49,5,"Exactly as described, perfect!"
+43,38,2,Too expensive for what it offers.
+43,48,3,"Really great product, worth the price!"
+43,23,1,"Not as described, returning it."
+43,53,2,Too expensive for what it offers.
+43,55,1,"Broken within a week, poor material."
+43,41,5,"Terrible experience, would not recommend."
+43,45,4,"Really great product, worth the price!"
+43,60,1,"Broken within a week, poor material."
+44,29,3,Decent product but shipping was delayed.
+44,24,3,"Really great product, worth the price!"
+44,28,5,Absolutely loved it! High quality.
+44,58,4,Decent product but shipping was delayed.
+44,53,3,"Really great product, worth the price!"
+44,4,4,Absolutely loved it! High quality.
+44,18,4,"Terrible experience, would not recommend."
+44,27,4,"Really great product, worth the price!"
+44,52,1,Too expensive for what it offers.
+44,30,3,Decent value for money.
+44,10,4,"Exactly as described, perfect!"
+44,25,5,Decent product but shipping was delayed.
+44,38,3,"Terrible experience, would not recommend."
+44,22,5,"Exactly as described, perfect!"
+44,21,5,Absolutely loved it! High quality.
+44,14,1,Did not meet my expectations.
+44,23,4,Decent product but shipping was delayed.
+44,26,4,Satisfied with the quality and design.
+44,19,4,"It works okay, but could be better."
+44,8,4,Decent product but shipping was delayed.
+45,1,1,Did not meet my expectations.
+45,22,1,"Broken within a week, poor material."
+45,14,2,"Not as described, returning it."
+45,53,4,"Exactly as described, perfect!"
+45,40,3,Absolutely loved it! High quality.
+45,28,4,Absolutely loved it! High quality.
+45,54,4,"Terrible experience, would not recommend."
+45,38,5,"Exactly as described, perfect!"
+45,34,4,Absolutely loved it! High quality.
+45,33,4,Absolutely loved it! High quality.
+45,36,5,"Really great product, worth the price!"
+45,35,5,Decent product but shipping was delayed.
+45,18,1,Too expensive for what it offers.
+45,52,2,Did not meet my expectations.
+45,20,1,Disappointed with the quality.
+45,43,3,Decent value for money.
+45,31,3,"Terrible experience, would not recommend."
+45,32,5,Absolutely loved it! High quality.
+45,55,3,"Terrible experience, would not recommend."
+45,12,1,Did not meet my expectations.
+45,39,5,Satisfied with the quality and design.
+45,37,4,Decent value for money.
+46,2,1,Disappointed with the quality.
+46,20,4,"Really great product, worth the price!"
+46,41,4,Decent product but shipping was delayed.
+46,44,3,"Exactly as described, perfect!"
+46,15,3,Satisfied with the quality and design.
+46,42,3,Absolutely loved it! High quality.
+46,49,3,"It works okay, but could be better."
+46,13,5,"It works okay, but could be better."
+46,12,5,"Exactly as described, perfect!"
+46,19,5,Decent product but shipping was delayed.
+46,11,4,Absolutely loved it! High quality.
+46,16,3,Absolutely loved it! High quality.
+46,17,5,"Exactly as described, perfect!"
+46,38,1,Too expensive for what it offers.
+46,6,2,Too expensive for what it offers.
+46,14,5,"Exactly as described, perfect!"
+46,35,1,"Broken within a week, poor material."
+46,8,1,"Broken within a week, poor material."
+46,10,3,Decent product but shipping was delayed.
+46,18,4,"Terrible experience, would not recommend."
+47,3,4,Satisfied with the quality and design.
+47,33,4,Decent product but shipping was delayed.
+47,37,1,Disappointed with the quality.
+47,19,5,"Exactly as described, perfect!"
+47,20,3,Decent product but shipping was delayed.
+47,10,2,Disappointed with the quality.
+47,27,3,"Exactly as described, perfect!"
+47,17,3,"Exactly as described, perfect!"
+47,16,5,"Terrible experience, would not recommend."
+47,38,1,"Not as described, returning it."
+47,18,4,"Terrible experience, would not recommend."
+47,13,5,Satisfied with the quality and design.
+47,30,3,Absolutely loved it! High quality.
+47,59,4,Satisfied with the quality and design.
+47,14,5,Decent value for money.
+47,26,4,Decent value for money.
+47,12,5,Decent product but shipping was delayed.
+47,11,3,"It works okay, but could be better."
+47,15,5,"Terrible experience, would not recommend."
+47,47,2,Did not meet my expectations.
+48,8,3,Satisfied with the quality and design.
+48,20,5,Satisfied with the quality and design.
+48,24,3,"It works okay, but could be better."
+48,10,4,Absolutely loved it! High quality.
+48,14,3,"Exactly as described, perfect!"
+48,15,4,Satisfied with the quality and design.
+48,18,3,Absolutely loved it! High quality.
+48,56,3,"Terrible experience, would not recommend."
+48,59,1,Did not meet my expectations.
+48,40,1,"Broken within a week, poor material."
+48,12,4,Decent value for money.
+48,11,3,"Terrible experience, would not recommend."
+48,19,5,Decent value for money.
+48,36,3,"Really great product, worth the price!"
+48,17,4,"Exactly as described, perfect!"
+48,35,4,"Exactly as described, perfect!"
+48,7,3,"Really great product, worth the price!"
+48,58,3,"It works okay, but could be better."
+48,16,5,"Exactly as described, perfect!"
+48,13,3,"Terrible experience, would not recommend."
+49,58,3,Decent value for money.
+49,30,5,"Terrible experience, would not recommend."
+49,24,4,Decent product but shipping was delayed.
+49,27,3,"Exactly as described, perfect!"
+49,22,3,Absolutely loved it! High quality.
+49,59,4,"Really great product, worth the price!"
+49,15,1,Did not meet my expectations.
+49,11,2,"Not as described, returning it."
+49,26,3,"It works okay, but could be better."
+49,33,3,Absolutely loved it! High quality.
+49,2,3,"Terrible experience, would not recommend."
+49,1,1,"Not as described, returning it."
+49,42,4,"Really great product, worth the price!"
+49,6,3,Satisfied with the quality and design.
+49,44,3,Decent product but shipping was delayed.
+49,25,4,"Really great product, worth the price!"
+49,29,4,"Terrible experience, would not recommend."
+49,54,4,"Terrible experience, would not recommend."
+49,23,5,Satisfied with the quality and design.
+49,21,5,"It works okay, but could be better."
+49,8,4,"Exactly as described, perfect!"
+49,28,4,Absolutely loved it! High quality.
+50,18,2,Disappointed with the quality.
+50,25,4,Absolutely loved it! High quality.
+50,33,4,Decent product but shipping was delayed.
+50,43,3,"Really great product, worth the price!"
+50,27,1,"Broken within a week, poor material."
+50,36,5,Absolutely loved it! High quality.
+50,22,3,"It works okay, but could be better."
+50,31,3,Satisfied with the quality and design.
+50,44,1,"Not as described, returning it."
+50,38,5,Decent product but shipping was delayed.
+50,4,2,Too expensive for what it offers.
+50,39,5,"It works okay, but could be better."
+50,34,5,Satisfied with the quality and design.
+50,7,4,"It works okay, but could be better."
+50,37,4,Decent product but shipping was delayed.
+50,40,3,Decent value for money.
+50,59,4,Satisfied with the quality and design.
+50,58,4,Decent value for money.
+50,35,5,"Exactly as described, perfect!"
+50,32,5,"Terrible experience, would not recommend."
+51,15,3,"It works okay, but could be better."
+51,51,3,Decent value for money.
+51,34,1,Did not meet my expectations.
+51,1,5,Decent value for money.
+51,43,4,"It works okay, but could be better."
+51,7,4,"It works okay, but could be better."
+51,8,4,Absolutely loved it! High quality.
+51,5,5,Absolutely loved it! High quality.
+51,4,4,"It works okay, but could be better."
+51,14,2,Too expensive for what it offers.
+51,47,4,Decent value for money.
+51,56,2,"Broken within a week, poor material."
+51,3,4,Satisfied with the quality and design.
+51,41,2,Disappointed with the quality.
+51,10,5,"Exactly as described, perfect!"
+51,9,4,Decent value for money.
+51,2,4,"Exactly as described, perfect!"
+51,6,4,"Really great product, worth the price!"

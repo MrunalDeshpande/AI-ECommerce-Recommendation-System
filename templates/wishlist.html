@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist | Antigravity Recs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-extrabold mb-4" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-heart text-danger me-2"></i>My Personal Wishlist</h2>
+
+    {% if wishlist_items %}
+        <div class="row g-4">
+            {% for p in wishlist_items %}
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 wishlist-item-col" style="transition: all 0.4s ease;">
+                    <div class="glass-card product-card">
+                        {% if p.discount > 0 %}
+                            <span class="discount-badge">{{ p.discount | int }}% OFF</span>
+                        {% endif %}
+                        <!-- Wishlist Toggle (Active by default here) -->
+                        <button class="wishlist-btn wishlist-toggle-btn" data-product-id="{{ p.id }}" aria-label="Remove from Wishlist">
+                            <i class="fas fa-heart text-danger"></i>
+                        </button>
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">{{ p.category }}</span>
+                            <h6 class="product-title mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                            <div class="rating-stars mb-2">
+                                {% for i in range(1, 6) %}
+                                    <i class="{% if i <= p.rating %}fas{% elif i - 0.5 <= p.rating %}fas fa-star-half-alt{% else %}far{% endif %} fa-star"></i>
+                                {% endfor %}
+                            </div>
+                            <div class="price-wrapper">
+                                {% if p.discount > 0 %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                    <span class="old-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% else %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn btn-gradient btn-sm mt-3 w-100 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-card p-5 text-center my-4">
+            <i class="fa-solid fa-heart-crack display-3 text-light mb-3"></i>
+            <h4>Your Wishlist is Empty</h4>
+            <p class="text-secondary mb-4">You have not bookmarked any products to your wishlist yet. Browse our inventory to save favorites!</p>
+            <a href="{{ url_for('products') }}" class="btn btn-gradient btn-lg px-4 fs-6">Browse Products</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

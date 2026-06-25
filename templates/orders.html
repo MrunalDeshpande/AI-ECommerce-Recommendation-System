@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Antigravity Recs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-extrabold mb-4" style="font-family: 'Outfit', sans-serif;"><i class="fa-solid fa-receipt text-indigo me-2"></i>My Order History</h2>
+
+    {% if orders %}
+        <div class="d-flex flex-column gap-4">
+            {% for order in orders %}
+                <div class="glass-card overflow-hidden border shadow-sm">
+                    <!-- Order header bar -->
+                    <div class="bg-light-subtle p-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2 border-bottom">
+                        <div class="d-flex gap-4">
+                            <div>
+                                <span class="text-uppercase text-light fw-bold" style="font-size: 0.7rem; d-block;">Order Placed</span>
+                                <span class="fw-semibold text-secondary" style="font-size: 0.85rem;">{{ order.created_at[:10] if order.created_at else '-' }}</span>
+                            </div>
+                            <div>
+                                <span class="text-uppercase text-light fw-bold" style="font-size: 0.7rem; d-block;">Total Cost</span>
+                                <span class="fw-bold text-indigo" style="font-size: 0.85rem; color: var(--primary-color);">${{ "%.2f"|format(order.total_price) }}</span>
+                            </div>
+                            <div>
+                                <span class="text-uppercase text-light fw-bold" style="font-size: 0.7rem; d-block;">Ship To</span>
+                                <span class="fw-semibold text-secondary" style="font-size: 0.85rem;">{{ session.get('username') }}</span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <span class="status-badge {% if order.status == 'Completed' %}status-completed{% elif order.status == 'Processing' %}status-processing{% else %}status-cancelled{% endif %}">
+                                <i class="fa-solid {% if order.status == 'Completed' %}fa-circle-check{% elif order.status == 'Processing' %}fa-circle-notch fa-spin{% else %}fa-circle-xmark{% endif %} me-1"></i>{{ order.status }}
+                            </span>
+                            <div class="text-secondary mt-1 fw-semibold" style="font-size: 0.8rem;">ID: #REC-{{ "%05d"|format(order.id) }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Order items lists -->
+                    <div class="p-3 px-4">
+                        <div class="d-flex flex-column gap-3">
+                            {% for item in order.items %}
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 py-1">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="rounded border p-1 bg-light-subtle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=80&q=80" alt="{{ item.name }}" class="img-fluid" style="max-height: 44px; object-fit: contain;">
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold mb-0.5" style="font-size: 0.9rem;"><a href="{{ url_for('product_details', product_id=item.product_id) }}" class="text-decoration-none text-reset">{{ item.name }}</a></h6>
+                                            <span style="font-size: 0.75rem;" class="text-secondary">Quantity: {{ item.quantity }} @ ${{ "%.2f"|format(item.price) }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="fw-bold text-secondary" style="font-size: 0.9rem;">${{ "%.2f"|format(item.price * item.quantity) }}</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-card p-5 text-center my-4">
+            <i class="fa-solid fa-receipt display-3 text-light mb-3"></i>
+            <h4>No Orders Placed Yet</h4>
+            <p class="text-secondary mb-4">You have not completed any purchases. Fill up your shopping cart to complete your first transaction!</p>
+            <a href="{{ url_for('products') }}" class="btn btn-gradient btn-lg px-4 fs-6">Shop the Store</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

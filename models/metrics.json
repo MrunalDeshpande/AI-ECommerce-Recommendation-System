@@ -1,0 +1,10 @@
+{
+    "RMSE": 1.1776,
+    "MAE": 0.9879,
+    "Precision_K": 0.06,
+    "Recall_K": 0.117,
+    "NDCG_K": 0.11,
+    "Coverage": 0.1667,
+    "Diversity": 0.9826,
+    "Novelty": 6.1458
+}

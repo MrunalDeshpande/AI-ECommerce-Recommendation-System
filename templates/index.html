@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Antigravity Recs | Personalized E-Commerce Store{% endblock %}
+
+{% block content %}
+<!-- Premium Hero Section -->
+<section class="py-5" style="background: linear-gradient(135deg, rgba(79,70,229,0.05) 0%, rgba(168,85,247,0.05) 100%);">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 animated-fade-in">
+                <span class="badge bg-indigo-subtle text-indigo px-3 py-2 rounded-pill fw-semibold mb-3 border">
+                    <i class="fa-solid fa-sparkles me-1 text-indigo"></i>AI-Engine Activated
+                </span>
+                <h1 class="display-4 fw-extrabold mb-3" style="font-family: 'Outfit', sans-serif; letter-spacing: -1px; line-height: 1.15;">
+                    The Smart Way to <br><span class="text-indigo" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Discover Products</span>
+                </h1>
+                <p class="text-secondary fs-5 mb-4" style="line-height: 1.6;">
+                    Explore curated collections tailored explicitly to your shopping history, rating interactions, and style preferences. Underpinned by neural embeddings and SVD collaborative filtering.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('products') }}" class="btn btn-gradient btn-lg px-4 py-3">Shop Collections</a>
+                    {% if not session.get('user_id') %}
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-custom btn-lg px-4 py-3">Get Started</a>
+                    {% else %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-custom btn-lg px-4 py-3">My Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center position-relative">
+                <div class="glass-card p-4 mx-auto shadow-lg" style="max-width: 460px; border-radius: 24px; position: relative; z-index: 2;">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden mb-3" style="background: #e2e8f0;">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="E-Commerce Interface Concept" style="object-fit: cover;">
+                    </div>
+                    <div class="text-start">
+                        <span style="font-size: 0.75rem;" class="text-uppercase fw-bold text-light">Next-Gen Recommender</span>
+                        <h5 class="fw-bold mb-2">Deep Embeddings Mapping</h5>
+                        <p class="text-secondary mb-0" style="font-size: 0.85rem;">
+                            Every time you search, rate, or purchase items, our dual matrix neural model works in the background to calculate user-similarity vector matches.
+                        </p>
+                    </div>
+                </div>
+                <!-- Ambient blur elements -->
+                <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%); top: 10%; right: 10%; z-index: 1;"></div>
+                <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(79,70,229,0.15) 0%, transparent 70%); bottom: 10%; left: 10%; z-index: 1;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Shortlist -->
+<section class="py-5 bg-body-tertiary border-top border-bottom">
+    <div class="container text-center">
+        <h4 class="fw-bold mb-4">Popular Shopping Segments</h4>
+        <div class="row g-3 justify-content-center">
+            {% for cat, icon in [('Electronics', 'fa-laptop-code'), ('Fashion', 'fa-shirt'), ('Home & Kitchen', 'fa-kitchen-set'), ('Books', 'fa-book-open'), ('Beauty', 'fa-wand-magic-sparkles'), ('Sports', 'fa-dumbbell')] %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{{ url_for('products', category=cat) }}" class="text-decoration-none">
+                        <div class="glass-card p-3 d-flex flex-column align-items-center gap-2">
+                            <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; color: var(--primary-color);">
+                                <i class="fa-solid {{ icon }} fs-4"></i>
+                            </div>
+                            <span class="fw-bold text-secondary" style="font-size: 0.85rem;">{{ cat }}</span>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Trending Items -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="text-uppercase text-light fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">Hot Purchases</span>
+                <h3 class="fw-bold mb-0">Trending Products</h3>
+            </div>
+            <a href="{{ url_for('products') }}" class="text-indigo fw-semibold text-decoration-none">See All <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+        </div>
+        
+        <div class="row g-4">
+            {% for p in trending_products %}
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="glass-card product-card">
+                        {% if p.discount > 0 %}
+                            <span class="discount-badge">{{ p.discount | int }}% OFF</span>
+                        {% endif %}
+                        <button class="wishlist-btn wishlist-toggle-btn" data-product-id="{{ p.id }}" aria-label="Add to Wishlist">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">{{ p.category }}</span>
+                            <h6 class="product-title mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                            <div class="rating-stars mb-2">
+                                {% for i in range(1, 6) %}
+                                    <i class="{% if i <= p.rating %}fas{% elif i - 0.5 <= p.rating %}fas fa-star-half-alt{% else %}far{% endif %} fa-star"></i>
+                                {% endfor %}
+                                <span class="text-secondary ms-1" style="font-size: 0.75rem;">({{ p.rating }})</span>
+                            </div>
+                            <div class="price-wrapper">
+                                {% if p.discount > 0 %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                    <span class="old-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% else %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn btn-gradient btn-sm mt-3 w-100 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Popular Items -->
+<section class="py-5 bg-body-tertiary">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="text-uppercase text-light fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">Top Rated By Customers</span>
+                <h3 class="fw-bold mb-0">Popular Products</h3>
+            </div>
+            <a href="{{ url_for('products') }}" class="text-indigo fw-semibold text-decoration-none">See All <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+        </div>
+        
+        <div class="row g-4">
+            {% for p in popular_products %}
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="glass-card product-card">
+                        {% if p.discount > 0 %}
+                            <span class="discount-badge">{{ p.discount | int }}% OFF</span>
+                        {% endif %}
+                        <button class="wishlist-btn wishlist-toggle-btn" data-product-id="{{ p.id }}" aria-label="Add to Wishlist">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">{{ p.category }}</span>
+                            <h6 class="product-title mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                            <div class="rating-stars mb-2">
+                                {% for i in range(1, 6) %}
+                                    <i class="{% if i <= p.rating %}fas{% elif i - 0.5 <= p.rating %}fas fa-star-half-alt{% else %}far{% endif %} fa-star"></i>
+                                {% endfor %}
+                                <span class="text-secondary ms-1" style="font-size: 0.75rem;">({{ p.rating }})</span>
+                            </div>
+                            <div class="price-wrapper">
+                                {% if p.discount > 0 %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                    <span class="old-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% else %}
+                                    <span class="current-price">${{ "%.2f"|format(p.price) }}</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn btn-gradient btn-sm mt-3 w-100 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

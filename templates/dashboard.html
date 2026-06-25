@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard | Antigravity Recs{% endblock %}
+
+{% block extra_css %}
+<link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+            <div class="avatar-placeholder">
+                {{ session.get('username')[0].upper() if session.get('username') else 'U' }}
+            </div>
+            <h5 class="fw-bold text-truncate mb-1" style="color: var(--text-primary);">{{ session.get('username') }}</h5>
+            <span class="badge bg-indigo-subtle text-indigo" style="font-size: 0.75rem;">Customer Account</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="sidebar-menu-item active">
+                <a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house-laptop"></i>Overview</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('profile') }}"><i class="fa-solid fa-user-gear"></i>Profile Info</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('orders') }}"><i class="fa-solid fa-receipt"></i>My Orders</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('wishlist') }}"><i class="fa-solid fa-heart"></i>Wishlist</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('history') }}"><i class="fa-solid fa-clock-rotate-left"></i>Browsing History</a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ url_for('logout') }}" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i>Log Out</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h2 class="fw-extrabold mb-1" style="font-family: 'Outfit', sans-serif;">Account Dashboard</h2>
+                <p class="text-secondary mb-0">Welcome back, {{ session.get('username') }}! Here is your shopping feed.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('download_recommendations_pdf') }}" class="btn btn-outline-custom">
+                    <i class="fa-solid fa-file-pdf me-2"></i>Download Rec Report
+                </a>
+            </div>
+        </div>
+
+        <!-- Metric widgets -->
+        <div class="row g-4 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Items Ordered</h6>
+                        <h3>{{ stats.items_ordered }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-blue">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>In Wishlist</h6>
+                        <h3>{{ stats.wishlist_count }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-purple">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Reviews Posted</h6>
+                        <h3>{{ stats.ratings_count }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-green">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h6>Recently Viewed</h6>
+                        <h3>{{ stats.history_count }}</h3>
+                    </div>
+                    <div class="metric-icon-box icon-amber">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended For You Section -->
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1" style="font-family: 'Outfit', sans-serif;">Recommended For You</h4>
+                    <p class="text-secondary mb-0" style="font-size: 0.85rem;">Personalized using SVD collaborative filtering & deep embeddings</p>
+                </div>
+                <a href="{{ url_for('recommendations_page') }}" class="text-indigo text-decoration-none fw-bold">Explore Detailed Insights <i class="fa-solid fa-angle-right ms-1"></i></a>
+            </div>
+
+            <div class="row g-4">
+                {% if recommendations %}
+                    {% for p in recommendations %}
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="glass-card product-card">
+                                {% if p.discount > 0 %}
+                                    <span class="discount-badge">{{ p.discount | int }}% OFF</span>
+                                {% endif %}
+                                <button class="wishlist-btn wishlist-toggle-btn" data-product-id="{{ p.id }}" aria-label="Add to Wishlist">
+                                    <i class="{% if p.id in wishlist_ids %}fas text-danger{% else %}far{% endif %} fa-heart"></i>
+                                </button>
+                                <div class="product-img-wrapper">
+                                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-category">{{ p.category }}</span>
+                                    <h6 class="product-title mb-1"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                                    <div class="rating-stars mb-2">
+                                        {% for i in range(1, 6) %}
+                                            <i class="{% if i <= p.rating %}fas{% elif i - 0.5 <= p.rating %}fas fa-star-half-alt{% else %}far{% endif %} fa-star"></i>
+                                        {% endfor %}
+                                        <span class="text-secondary ms-1" style="font-size: 0.75rem;">({{ p.rating }})</span>
+                                    </div>
+                                    <div class="price-wrapper">
+                                        {% if p.discount > 0 %}
+                                            <span class="current-price">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                            <span class="old-price">${{ "%.2f"|format(p.price) }}</span>
+                                        {% else %}
+                                            <span class="current-price">${{ "%.2f"|format(p.price) }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <button class="btn btn-gradient btn-sm mt-3 w-100 add-to-cart-btn" data-product-id="{{ p.id }}">
+                                        <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="glass-card p-5 text-center">
+                            <i class="fa-solid fa-heart-pulse fs-1 text-light mb-3"></i>
+                            <h5>No Recommendations Available Yet</h5>
+                            <p class="text-secondary mb-0">Browse some products and write reviews to build your preference profile!</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Recently Viewed Section -->
+        <section>
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1" style="font-family: 'Outfit', sans-serif;">Recently Viewed Products</h4>
+                <p class="text-secondary mb-0" style="font-size: 0.85rem;">Items you inspected in this session</p>
+            </div>
+
+            <div class="row g-4">
+                {% if history %}
+                    {% for p in history %}
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="glass-card product-card" style="box-shadow: none;">
+                                <div class="product-img-wrapper" style="padding-top: 80%;">
+                                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=300&q=80" class="product-img" alt="{{ p.name }}">
+                                </div>
+                                <div class="product-info p-3">
+                                    <span class="product-category" style="font-size: 0.7rem;">{{ p.category }}</span>
+                                    <h6 class="product-title mb-1" style="font-size: 0.95rem; height: 38px;"><a href="{{ url_for('product_details', product_id=p.id) }}" class="text-decoration-none text-reset">{{ p.name }}</a></h6>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <span class="fw-bold text-indigo" style="color: var(--primary-color);">${{ "%.2f"|format(p.price * (1 - p.discount/100)) }}</span>
+                                        <button class="btn btn-outline-secondary btn-sm p-1 px-2 add-to-cart-btn" data-product-id="{{ p.id }}" style="font-size: 0.75rem;" aria-label="Add to Cart">
+                                            <i class="fa-solid fa-cart-shopping"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <p class="text-secondary mb-0">You haven't browsed any products yet. <a href="{{ url_for('products') }}" class="text-indigo text-decoration-none">Start browsing now!</a></p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}About Recommender System | Antigravity Recs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5 animated-fade-in" style="max-width: 750px; margin: 0 auto;">
+        <span class="badge bg-indigo-subtle text-indigo px-3 py-2 rounded-pill fw-semibold mb-3 border">Technical Architecture</span>
+        <h2 class="display-5 fw-extrabold mb-3" style="font-family: 'Outfit', sans-serif;">Intelligent Hybrid Pipeline</h2>
+        <p class="text-secondary fs-5" style="line-height: 1.6;">
+            A breakdown of the mathematical models and multi-layered algorithms driving product retrieval, collaborative scoring, and item representations.
+        </p>
+    </div>
+
+    <!-- Models Grid -->
+    <div class="row g-4 mb-5">
+        <!-- Content-Based Card -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4 h-100 border shadow-sm text-center">
+                <div class="rounded-circle bg-primary-subtle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; color: var(--primary-color);">
+                    <i class="fa-solid fa-tags fs-4"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Content-Based Filter</h5>
+                <p class="text-secondary" style="font-size: 0.875rem; line-height: 1.6;">
+                    Converts text descriptions, brands, categories, and tag items into high-dimensional vector spaces using TF-IDF. Cosine similarity calculates similarities between products, forming the engine for similar recommendations.
+                </p>
+                <span class="badge bg-light border text-secondary">scikit-learn | TF-IDF</span>
+            </div>
+        </div>
+
+        <!-- Collaborative SVD Card -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4 h-100 border shadow-sm text-center">
+                <div class="rounded-circle bg-purple-subtle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; color: var(--secondary-color);">
+                    <i class="fa-solid fa-users-line fs-4"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Matrix Factorization (SVD)</h5>
+                <p class="text-secondary" style="font-size: 0.875rem; line-height: 1.6;">
+                    Factorizes the sparse user-item rating grid using Singular Value Decomposition (SVD). By mapping users and products to 20-dimensional latent spaces, it accurately predicts individual star ratings for uninspected items.
+                </p>
+                <span class="badge bg-light border text-secondary">Surprise Library | Latent Factors</span>
+            </div>
+        </div>
+
+        <!-- Neural Collaborative Card -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4 h-100 border shadow-sm text-center">
+                <div class="rounded-circle bg-success-subtle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; color: #22c55e;">
+                    <i class="fa-solid fa-brain fs-4"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Neural CF (NCF)</h5>
+                <p class="text-secondary" style="font-size: 0.875rem; line-height: 1.6;">
+                    Employs Deep Learning by passing user and item indices through embedding layers. The concatenated representations feed through dense fully connected layers with Dropout layers to model complex, non-linear engagement patterns.
+                </p>
+                <span class="badge bg-light border text-secondary">Keras | Dense Embeddings</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cold Start and Evaluation Section -->
+    <div class="glass-card p-4 p-md-5 border mb-5">
+        <h4 class="fw-bold mb-3" style="font-family: 'Outfit', sans-serif;">Robust Operations & Evaluators</h4>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h6 class="fw-bold text-indigo"><i class="fa-solid fa-temperature-empty me-2"></i>Cold Start Handling</h6>
+                <p class="text-secondary" style="font-size: 0.9rem; line-height: 1.6;">
+                    For new users with less than 3 ratings, collaborative and neural models lack a historical profile. Our pipeline dynamically degrades to generic, high-performance metrics, recommending popular overall and trending products to build data profiles.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h6 class="fw-bold text-indigo"><i class="fa-solid fa-square-poll-vertical me-2"></i>Evaluation Metrics</h6>
+                <p class="text-secondary" style="font-size: 0.9rem; line-height: 1.6;">
+                    Model precision is monitored via test validation sets, generating real-time RMSE, MAE, Precision@K, Recall@K, and ranking quality NDCG scores. Coverage, Diversity, and Novelty are tracked to ensure suggestions remain wide-ranging and fresh.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

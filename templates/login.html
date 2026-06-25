@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Log In | Antigravity Recs{% endblock %}
+
+{% block content %}
+<section class="py-5 d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 200px); background: linear-gradient(135deg, rgba(79,70,229,0.03) 0%, rgba(168,85,247,0.03) 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-5 animated-fade-in">
+                <div class="glass-card p-4 p-md-5 shadow-lg border-radius">
+                    <div class="text-center mb-4">
+                        <div class="avatar-placeholder bg-primary-subtle text-indigo mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1">Welcome Back</h3>
+                        <p class="text-secondary" style="font-size: 0.9rem;">Enter credentials to access your personalized feed</p>
+                    </div>
+
+                    <form action="{{ url_for('login') }}" method="POST" class="d-flex flex-column gap-3">
+                        <div>
+                            <label for="username" class="form-label fw-semibold" style="font-size: 0.85rem; color: var(--text-secondary);">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-transparent text-secondary"><i class="far fa-user"></i></span>
+                                <input type="text" name="username" id="username" class="form-control border-start-0 ps-0" placeholder="Enter username" required autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="password" class="form-label fw-semibold mb-0" style="font-size: 0.85rem; color: var(--text-secondary);">Password</label>
+                                <a href="#" onclick="showToast('Password recovery is a mock simulation. Please contact admin.', 'warning'); return false;" class="text-indigo text-decoration-none fw-semibold" style="font-size: 0.8rem;">Forgot Password?</a>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-transparent text-secondary"><i class="fa-solid fa-key"></i></span>
+                                <input type="password" name="password" id="password" class="form-control border-start-0 ps-0" placeholder="Enter password" required autocomplete="current-password">
+                            </div>
+                        </div>
+
+                        <div class="form-check my-1">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label text-secondary" for="rememberMe" style="font-size: 0.85rem;">
+                                Keep me signed in
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-gradient w-100 py-2.5 mt-2 fs-6">Log In</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-secondary mb-0" style="font-size: 0.875rem;">
+                            New to Antigravity Recs? <a href="{{ url_for('register') }}" class="text-indigo text-decoration-none fw-bold">Sign Up Free</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
